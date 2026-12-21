@@ -1,0 +1,60 @@
+#!/bin/sh
+set -eu
+
+CONTENTS="$(cd "$(dirname "$0")/.." && pwd)"
+RESOURCES="$CONTENTS/Resources"
+SUPPORT="$HOME/Library/Application Support/SoundBridgeReceiver"
+RUNTIME_ROOT="$SUPPORT/runtime"
+RUNTIME_ARCHIVE="$RESOURCES/runtime-macos-arm64.tar.gz"
+JAVA="$RUNTIME_ROOT/jdk-21.0.13.1+2-jre/Contents/Home/bin/java"
+JAR="$RESOURCES/SoundBridgeReceiver.jar"
+LOG_DIR="$HOME/Library/Logs"
+LOG="$LOG_DIR/SoundBridgeReceiver.log"
+
+show_error() {
+    /usr/bin/osascript -e "display alert \"SoundBridge Receiver\" message \"$1\" as critical" >/dev/null 2>&1 || true
+}
+
+if [ ! -f "$JAR" ]; then
+    show_error "软件包不完整：缺少 SoundBridgeReceiver.jar。请重新解压完整压缩包。"
+    exit 1
+fi
+
+/bin/mkdir -p "$LOG_DIR"
+printf '\n--- %s launch ---\n' "$(date)" >>"$LOG"
+
+if [ ! -x "$JAVA" ]; then
+    if [ ! -f "$RUNTIME_ARCHIVE" ]; then
+        show_error "软件包不完整：缺少 macOS 运行环境。请重新解压完整压缩包。"
+        exit 1
+    fi
+    /bin/mkdir -p "$RUNTIME_ROOT"
+    LEGACY_RUNTIME="$SUPPORT/jdk-21.0.13.1+2-jre"
+    if [ -d "$LEGACY_RUNTIME" ] && [ ! -d "$RUNTIME_ROOT/jdk-21.0.13.1+2-jre" ]; then
+        /bin/mv "$LEGACY_RUNTIME" "$RUNTIME_ROOT/"
+    fi
+    if ! /usr/bin/tar -xzf "$RUNTIME_ARCHIVE" -C "$RUNTIME_ROOT"; then
+        show_error "首次运行时无法解压内置运行环境。请确认磁盘空间充足。"
+        exit 1
+    fi
+    /bin/chmod -R u+rwX "$SUPPORT/runtime" 2>/dev/null || true
+    /bin/chmod u+x "$JAVA" 2>/dev/null || true
+fi
+
+if [ ! -x "$JAVA" ]; then
+    /bin/chmod -R u+rwX "$SUPPORT/runtime" 2>/dev/null || true
+    /bin/chmod u+x "$JAVA" 2>/dev/null || true
+fi
+
+"$JAVA" \
+    -Xms32m \
+    -Xmx128m \
+    -Dapple.awt.application.name="SoundBridge Receiver" \
+    -Dapple.awt.application.appearance=system \
+    -jar "$JAR" >>"$LOG" 2>&1
+
+STATUS=$?
+if [ "$STATUS" -ne 0 ]; then
+    show_error "接收端启动失败（错误码 $STATUS）。请使用“诊断并启动.command”查看原因，日志位于 ~/Library/Logs/SoundBridgeReceiver.log。"
+fi
+exit "$STATUS"
