@@ -1,0 +1,13 @@
+SoundBridge Receiver bundles Eclipse Temurin JRE 21.0.13.1+2 for macOS arm64.
+
+Eclipse Temurin is distributed under GPLv2 with the Classpath Exception.
+Project: https://adoptium.net/
+Source: https://github.com/adoptium/temurin21-binaries
+Package SHA256:
+848feb1906c7de79de4f8391636042193fbd46eff86e26299506c4656f62c260
+
+The JRE archive contains its own NOTICE and legal/LICENSE files. They are
+installed together with the runtime on first launch.
+
+SoundBridge application source is original work created for this package.
+It uses only the Java standard library (Java Sound and Swing).
