@@ -1,0 +1,27 @@
+如果双击 “SoundBridge Receiver.app” 没有反应：
+
+方法一（推荐）
+-------------
+在同一文件夹里找到 “诊断并启动.command”，右键点击它 -> 打开。
+它会在终端窗口中显示具体错误，并尝试自动修复权限和运行环境。
+
+方法二
+------
+1. 打开“终端”。
+2. 输入 cd，然后一个空格，把包含 app 的文件夹拖进终端，按回车。
+3. 依次执行：
+
+   xattr -dr com.apple.quarantine "SoundBridge Receiver.app"
+   chmod +x "SoundBridge Receiver.app/Contents/MacOS/SoundBridge"
+   open "SoundBridge Receiver.app"
+
+如果仍然没有窗口，执行诊断入口，并把终端最后 20 行截图。
+
+常见错误
+--------
+- “Bad CPU type” 或“无法打开”：说明运行的不是 Apple Silicon 包。
+  本包只支持 M1/M2/M3/M4 等 Apple Silicon Mac。
+- “Apple 无法验证”：这是未做商业签名的正常提示。
+  右键 app -> 打开，或使用上面的 xattr 命令。
+- 首次启动等待较久：需要解压约 100 MB 的 Java 运行环境。
+- 防火墙提示：选择“允许”。
