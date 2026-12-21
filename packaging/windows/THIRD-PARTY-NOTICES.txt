@@ -1,0 +1,14 @@
+SoundBridge Sender uses the following open-source components:
+
+NAudio 2.2.1
+Copyright (c) Mark Heath and contributors
+https://github.com/naudio/NAudio
+Licensed under the MIT License.
+
+.NET 8 runtime
+Copyright (c) .NET Foundation and contributors
+https://github.com/dotnet/runtime
+Licensed under the MIT License.
+
+The application protocol and user interface are original work created for
+SoundBridge. Audio is never uploaded to the internet.
