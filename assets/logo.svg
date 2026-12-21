@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">SoundBridge</title>
+  <desc id="desc">Two devices connected by a flowing sound wave bridge.</desc>
+  <defs>
+    <linearGradient id="background" x1="110" y1="72" x2="890" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#071523"/>
+      <stop offset="0.52" stop-color="#0D3147"/>
+      <stop offset="1" stop-color="#0A5260"/>
+    </linearGradient>
+    <linearGradient id="leftNode" x1="155" y1="330" x2="338" y2="706" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D9F5F0"/>
+    </linearGradient>
+    <linearGradient id="rightNode" x1="681" y1="330" x2="866" y2="706" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E5F2FF"/>
+    </linearGradient>
+    <linearGradient id="outerWave" x1="260" y1="350" x2="760" y2="670" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#38F1D0"/>
+      <stop offset="0.5" stop-color="#56E5E8"/>
+      <stop offset="1" stop-color="#3FA9FF"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="22" stdDeviation="24" flood-color="#020A11" flood-opacity="0.45"/>
+    </filter>
+    <filter id="nodeShadow" x="-35%" y="-35%" width="170%" height="170%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#020A11" flood-opacity="0.36"/>
+    </filter>
+  </defs>
+
+  <rect x="32" y="32" width="960" height="960" rx="224" fill="url(#background)"/>
+  <circle cx="512" cy="482" r="365" fill="#53E5D5" opacity="0.055"/>
+  <circle cx="512" cy="482" r="278" fill="#7DB9FF" opacity="0.045"/>
+
+  <g filter="url(#shadow)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M277 470 C 359 247, 665 247, 747 470" stroke="url(#outerWave)" stroke-width="66"/>
+    <path d="M319 505 C 393 330, 631 330, 705 505" stroke="#78F2E4" stroke-width="38" opacity="0.96"/>
+    <path d="M361 530 C 423 423, 601 423, 663 530" stroke="#FFC66D" stroke-width="30"/>
+    <path d="M405 548 C 453 482, 571 482, 619 548" stroke="#FFFFFF" stroke-width="18" opacity="0.84"/>
+  </g>
+
+  <g filter="url(#nodeShadow)">
+    <circle cx="235" cy="512" r="127" fill="url(#leftNode)"/>
+    <circle cx="789" cy="512" r="127" fill="url(#rightNode)"/>
+  </g>
+
+  <g fill="#0D3147">
+    <rect x="181" y="492" width="24" height="40" rx="12"/>
+    <rect x="222" y="458" width="24" height="108" rx="12"/>
+    <rect x="263" y="480" width="24" height="64" rx="12"/>
+  </g>
+
+  <g fill="none" stroke="#0D3147" stroke-width="17" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M753 490 L783 490 L820 458 L820 566 L783 534 L753 534 Z" fill="#0D3147"/>
+    <path d="M844 486 C 873 511, 873 538, 844 563"/>
+    <path d="M874 462 C 920 500, 920 549, 874 587" opacity="0.7"/>
+  </g>
+
+  <circle cx="512" cy="776" r="18" fill="#FFFFFF" opacity="0.9"/>
+  <circle cx="512" cy="776" r="42" fill="none" stroke="#FFFFFF" stroke-width="8" opacity="0.18"/>
+</svg>
