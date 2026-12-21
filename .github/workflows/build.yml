@@ -1,0 +1,46 @@
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: Build Windows sender
+        shell: powershell
+        run: ./scripts/build_windows.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SoundBridge-Windows-Sender
+          path: dist/SoundBridge-Windows-Sender-1.5-win-x64.zip
+
+  macos:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build Apple Silicon receiver
+        shell: bash
+        run: |
+          chmod +x scripts/build_macos.sh packaging/macos/*.command "packaging/macos/SoundBridge Receiver.app/Contents/MacOS/SoundBridge"
+          ./scripts/build_macos.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SoundBridge-Mac-Receiver
+          path: dist/SoundBridge-Mac-Receiver-1.5-arm64.zip
