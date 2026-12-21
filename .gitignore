@@ -1,0 +1,25 @@
+# Build output
+bin/
+obj/
+build/
+assets/icon-work/
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Downloaded runtimes and generated packages
+packaging/macos/SoundBridge Receiver.app/Contents/Resources/runtime-*.tar.gz
+dist/*.zip
+dist/SHA256SUMS.txt
+
+# macOS and Windows metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local logs and settings
+*.log
+*.out
+*.err
+last-run.log
